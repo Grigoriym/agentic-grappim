@@ -168,6 +168,8 @@ unscaled coordinate deleted an unrelated row instead of the intended one. Before
 confirming any destructive dialog, re-derive the tap coordinate fresh (re-screenshot or
 re-dump right before it, don't reuse one from earlier in the sequence) and read the
 dialog/toast that names *which* item, not just that a confirm dialog is showing.
+While a Compose `AlertDialog` is open, the dump holds only the dialog's window: count a `ui.py`
+index among the dialog's own nodes (its "Delete" is index 0 even when the screen behind has more).
 
 `adb shell uiautomator dump /sdcard/window_dump.xml && adb pull /sdcard/window_dump.xml`
 sidesteps the arithmetic entirely: its `bounds="[x1,y1][x2,y2]"` values are already in
