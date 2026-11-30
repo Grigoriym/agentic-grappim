@@ -374,6 +374,8 @@ doesn't:
   the one that matches what's under test — `am kill` for in-memory back stack / UI
   `rememberSaveable` state, `force-stop` for anything that has to survive a full cold
   start from disk (a local database, a persisted preference).
+  A Recents swipe with the process alive finishes the activity, so `ViewModel.onCleared` runs.
+  To test what a swipe leaves behind without that cleanup, `am kill` first, then swipe.
 
   **Relaunch with `am start -n`, not `monkey … LAUNCHER`.** For a `standard`-launch-mode
   root activity (no `launchMode` in the manifest — the common case), `am start -n` after
