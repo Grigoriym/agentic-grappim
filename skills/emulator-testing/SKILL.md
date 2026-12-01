@@ -761,6 +761,9 @@ A PR that changes something visible on screen carries before/after screenshots i
    tree is untouched: `git worktree add --detach ../pr-assets && cd ../pr-assets && git
    checkout --orphan pr-assets && git rm -rf -q .`, then add the images, commit,
    `git push -u origin pr-assets`.
+   If it already exists, work from the remote tip, not a local `pr-assets` branch (usually stale,
+   so the push is rejected): `git fetch origin pr-assets && git worktree add --detach <dir>
+   origin/pr-assets`, commit, `git push origin HEAD:pr-assets`.
 4. In a public repo the screenshots are public too. Don't photograph a screen that shows more
    than the change needs (real emails, server URLs, tokens).
 
