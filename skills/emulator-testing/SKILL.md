@@ -434,6 +434,12 @@ doesn't:
   where the shell connects, with the public control fine, is a per-app block. Needs a debuggable
   build and the screen on: if the public control fails too (a dozing phone), the run means nothing.
   An AVD below the newest API can't reproduce a restriction that OS version introduced.
+  **Android 17 local network (`ACCESS_LOCAL_NETWORK`) on an AVD:** the API 37.2 image ships
+  `RESTRICT_LOCAL_NETWORK` disabled (`dumpsys platform_compat`), so a denied app connects anyway.
+  Turn it on with `am compat enable RESTRICT_LOCAL_NETWORK <pkg>` (`am compat reset` after). It
+  then blocks only the guest's connected subnet, `10.0.2.0/24`: aim at `10.0.2.2`, not a forwarded
+  private address (`192.168.122.1` stayed reachable). Under the override the `run-as nc` probe
+  above timed out to every host, granted or not: judge by the app's own requests.
 
 ## Step 4b. Frame-level timing — when a screenshot can't tell you *how long*
 
