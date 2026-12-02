@@ -195,6 +195,10 @@ dependencies and timing bugs pass by luck all the time — that is what makes th
 races. Establish a before-state *rate* ("2 of 3 runs failed, each blaming a different
 test"), then re-run the fixed state the same number of times. State the count in the
 doc, because "it passes now" is exactly what someone said before shipping the flake.
+When the rate is low (a few percent), build a stress harness that repeats the racy step many times
+in one run, and count occurrences instead of failures. One flake went from 4 failures in 45 runs to
+137 events in 640 edits, which made a real A/B test affordable. That test disproved the first app-side
+hypothesis.
 
 The same goes for clearing a suspect: **time it over several periods of the symptom.**
 Note when the symptom recurs first; a steady period that survives restarting the
