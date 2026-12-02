@@ -76,7 +76,8 @@ ls /dev/tty{USB,ACM}* 2>/dev/null
   0xffffffff`, `No bootable app partitions`). Not a dead board: flash again.
 - Transient, retry once: `No serial data received`; `The chip stopped responding`
   while connecting; a port that vanished mid-flash.
-- `Serial data stream stopped: Possible serial noise` → add `-b 115200`.
+- `Serial data stream stopped: Possible serial noise`, or `Unexpected chip magic value`
+  on an ESP32 (one bit off `0x00f01d83`) → noise: add `-b 115200`.
 - `Verification failed after fast reflash ... Reflashing the whole image` after
   switching between two projects' firmware on one board: harmless, it recovers and
   ends in `Done`.
