@@ -140,6 +140,15 @@ old `androidx.test.espresso:espresso-core` (transitively pulled in below ~3.6, c
 (API 34+) hits this on the first run. Force a newer `espresso-core` (3.6.1+) as a direct
 dependency of the test source set rather than debugging the test itself.
 
+**A Compose e2e test that sets text through semantics (`performTextReplacement`) while a real
+keyboard is attached can lose the edit.** Gboard holds its own copy of the field and sends it back
+through the input connection, overwriting the test's value. It also opens even with
+`show_ime_with_hard_keyboard=0`, and under `imePadding()` it moves buttons while a tap is being
+computed. Run text-entry tests inside `InterceptPlatformTextInput(interceptor = { _, _ ->
+awaitCancellation() })` so no keyboard session starts. Don't use `FLAG_ALT_FOCUSABLE_IM`: tried,
+the keyboard stayed up and lost taps got worse. Cover inset behaviour in a separate test that waits
+for the keyboard height to settle, then only asserts.
+
 **Trust a newly created AVD only after `adb logcat -d -b crash` is quiet for a minute.** A
 graphics mismatch between a new system image and the emulator can abort `surfaceflinger` every few
 seconds while `sys.boot_completed` is 1. Then `screencap` writes the abort text into the `.png`
