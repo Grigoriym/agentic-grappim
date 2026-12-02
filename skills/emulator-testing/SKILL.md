@@ -756,17 +756,20 @@ Android builds — then drive it, and verify via the accessibility tree rather t
 A PR that changes something visible on screen carries before/after screenshots in its body
 (user's rule, first in Wallosmobile, 2026-11-23).
 
-1. **After** = the PR's build. **Before** = the base branch's code for the changed paths only:
-   `git stash -u`, `git checkout <base> -- <changed paths>`, install, screenshot, then
-   `git checkout HEAD -- <changed paths>` and `git stash pop`. Same AVD, same data, same scroll
+1. **After** = the PR's build. **Before** = the base branch's build, from a separate worktree:
+   `git worktree add --detach <dir> <base>`, build there (`./gradlew -p <dir> ...`), then
+   `git worktree remove`. Don't `git checkout <base> -- <paths>` over the PR branch: files the PR
+   added stay behind, and the "before" build fails or shows a mix. Same AVD, same data, same scroll
    position and screen state for both — otherwise the diff shows more than the change.
 2. Put them side by side: `ffmpeg -i before.png -i after.png -filter_complex hstack pair.png`
    (no ImageMagick or Pillow needed).
 3. `gh` can't attach images to a PR. Commit them to an orphan branch (e.g. `pr-assets`) under
    `pr-<n>/`, push, and embed
    `<img width="600" src="https://raw.githubusercontent.com/<owner>/<repo>/<sha>/pr-<n>/pair.png">`.
-   Pin the commit sha, not the branch name. **Never delete that branch** — merged PRs' images
-   point into it. If the branch doesn't exist yet, create it from a worktree so the working
+   Pin the commit sha, not the branch name. Edit the PR body with
+   `gh api repos/<owner>/<repo>/pulls/<n> -X PATCH -F body=@file`: `gh pr edit` fails on a repo
+   with Projects-classic (`GraphQL: Projects (classic) is being deprecated`).
+   **Never delete that branch** — merged PRs' images point into it. If the branch doesn't exist yet, create it from a worktree so the working
    tree is untouched: `git worktree add --detach ../pr-assets && cd ../pr-assets && git
    checkout --orphan pr-assets && git rm -rf -q .`, then add the images, commit,
    `git push -u origin pr-assets`.
