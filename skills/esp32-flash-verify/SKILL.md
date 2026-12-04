@@ -149,6 +149,11 @@ the source edit, or a string only the new code has, in `build/<app>.bin`
 (`grep -a -c "<string>"`; a whole literal from the source, not text a `printf` format
 assembles, which isn't in the binary), and `cmp build/<app>.bin build/<app>_flashed.bin`.
 
+When opening the port would disturb the device (it resets, and the reset costs
+something) and the firmware reports somewhere (a dashboard, an HTTP endpoint), prove
+the build from there instead: something only the new code sends showing up after the
+flash (a new field or measurement) is the same proof, with no extra reset.
+
 ## Step 5. Checks that need the user's hands or eyes
 
 - **Hands** (turn a knob, press a button, plug something): write the steps and end
