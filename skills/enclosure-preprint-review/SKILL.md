@@ -80,6 +80,11 @@ above a strip, lid on walls, board on rests). For each:
 - Faces that touch in the model on purpose: say so in a comment, and keep the clash
   check from flagging them with a deliberate 0.01 offset.
 
+**Parts packed into an opening: use each part's whole outline.** A pot is its round can
+**plus** the board and pins sticking out of it; counting the cans alone said 10 fit where 8
+did (boom box knob plate, 2026-12-04). Measure the full footprint, and its depth: what lies
+in front of a floor or wall doesn't need the hole in it.
+
 ## Step 4. Anything that flexes, snaps or hooks
 
 Hooks, clips, latches, press fits. Prefer the part's own fastening when it has one (an
@@ -110,6 +115,10 @@ Walk the assembly order step by step against the model:
 - Cables: header + plug length behind each module, with room to route.
 - The case can be opened again without breaking anything.
 
+- **Which side goes where**, for a part that isn't symmetric: a one-picture view with its
+  marks (holes, tabs) and the matching features of where it goes, and a mark on the part
+  itself (an engraved "TOP"). A first "it doesn't fit at all" was the part held turned.
+
 ## Step 7. The print itself
 
 - Print orientation of each part; where the slicer **will add support** (overhangs,
@@ -129,6 +138,9 @@ What can be computed shouldn't depend on a reviewer remembering it. In the model
 One table: item, status (ok / risk / fix), and for each risk what the user checks on
 the printed part and the fallback (drill to X, file Y mm off Z). Fixes go into the
 model before ordering; risks go into the project's printed-part checklist.
+
+A feature that came out off on the print (a pocket the tab sits at the edge of): **move it**
+by the offset seen, don't only enlarge it.
 
 After the print comes back, add what it taught to `ENCLOSURE_PLAYBOOK.md`, and to this
 skill when it's a check every case needs.
