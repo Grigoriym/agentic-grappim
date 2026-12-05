@@ -140,6 +140,13 @@ old `androidx.test.espresso:espresso-core` (transitively pulled in below ~3.6, c
 (API 34+) hits this on the first run. Force a newer `espresso-core` (3.6.1+) as a direct
 dependency of the test source set rather than debugging the test itself.
 
+**Under AndroidX Test Orchestrator, a `connected*AndroidTest` run that dies part-way can still
+end `BUILD SUCCESSFUL`.** Read the counts in `build/outputs/androidTest-results/connected/.../*.xml`
+before reporting a pass. Seen: started about 40 s after a cold boot, the run stopped after 1 test.
+The XML held a `testRunFailed` "Process crashed" entry, and logcat showed the orchestrator's
+`ClientNotConnected: Couldn't find a binder published by androidx.test.services`. A rerun on the
+settled device passed every test. Wait a minute after `sys.boot_completed` before starting a suite.
+
 **A Compose e2e test that sets text through semantics (`performTextReplacement`) while a real
 keyboard is attached can lose the edit.** Gboard holds its own copy of the field and sends it back
 through the input connection, overwriting the test's value. It also opens even with
@@ -192,6 +199,8 @@ the cost of a mis-tap that fails silently.
 node and taps its centre; `ui.py list` prints every labelled node with its bounds. It dumps
 fresh on each call, so a layout that moved (an inline error, an open keyboard) can't leave it
 with a stale coordinate.
+**`ui.py` matches the dump's raw, XML-escaped text**: a label with `&` needs `tap "Backup &amp; Export"`,
+and `tap "Backup & Export"` reports 0 found.
 **Its `[n]` index counts a filled Compose `OutlinedTextField`'s label node too**: the label
 stays in the dump as its own node once the field has text. `tap "Label" 0` then hits the
 filled row, not the next empty one, and the typed text lands in the wrong field. Tap an empty
@@ -614,6 +623,19 @@ toggling is the practical option.)
   adb shell settings put system user_rotation 1            # 1 = landscape, 0 = portrait
   adb shell settings put system accelerometer_rotation 1   # put it back when done
   ```
+  On an API 36 foldable AVD (Pixel 9 Pro Fold profile) neither that nor `wm user-rotation lock 1`
+  rotated the display; `adb emu rotate` did (check `dumpsys window displays | grep mCurrentRotation`).
+- **Foldable AVD**: `adb emu fold` / `adb emu unfold`. A fold locks the screen: send
+  `KEYCODE_WAKEUP`, then key `82`. It has two displays, so `screencap` needs
+  `-d <id from dumpsys SurfaceFlinger --display-id>`; without it the `.png` holds a warning text.
+  For a resize test: `settings put global enable_freeform_support 1`,
+  `am start --windowingMode 5 -n <activity>`, then `am task resize <taskId> l t r b`.
+- **Split-screen on a tablet AVD**: Meta+Ctrl+Left (`input keycombination 117 113 21`), then tap
+  the partner app. Move the divider with `input draganddrop <divider> <target> 2000`; `input
+  swipe` left it where it was.
+- **When state is lost on rotation, separate "recreated" from "resized"** with `cmd uimode night
+  yes`: it recreates the activity at the same window size. State that survives that but not a
+  rotation points at composition that branches on window size, not at saving.
 - **Theme/dark-mode check is a pixel read, not an impression**:
   `python3 -c "from PIL import Image; print(Image.open('shot.png').convert('RGB')
   .getpixel((X, Y)))"` against a known coordinate is the only reliable way to tell two
