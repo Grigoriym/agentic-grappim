@@ -642,6 +642,11 @@ toggling is the practical option.)
   Run each state-loss check on the **first** recreation after a fresh launch (`force-stop`, start,
   then rotate once). A bug that fires once per process (an unsaved counter reset by a recreation)
   passes every later check and looks screen-specific.
+- **Keyboard and focus after a recreation are a dumpsys read, not a screenshot**:
+  `dumpsys input_method | grep -E "^\s*mInputShown"` says whether the soft keyboard is up, and a
+  dump's `focused="true"` node says which field has focus. To find out what a Compose
+  `rememberSaveable` actually saved, give it a temporary `Saver` that logs in `save`: a value can
+  be saved twice in one recreation, and the later save wins.
 - **Theme/dark-mode check is a pixel read, not an impression**:
   `python3 -c "from PIL import Image; print(Image.open('shot.png').convert('RGB')
   .getpixel((X, Y)))"` against a known coordinate is the only reliable way to tell two
