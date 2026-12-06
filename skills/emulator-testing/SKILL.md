@@ -199,6 +199,9 @@ the cost of a mis-tap that fails silently.
 node and taps its centre; `ui.py list` prints every labelled node with its bounds. It dumps
 fresh on each call, so a layout that moved (an inline error, an open keyboard) can't leave it
 with a stale coordinate.
+**Chain `ui.py` calls with `&&`, never `;`**: a missed label exits non-zero, and with `;` the
+raw `input tap`/`input text` calls after it still run on whatever screen is actually showing
+(an app that reopened a section's sub-stack typed into the wrong dialog this way).
 **`ui.py` matches the dump's raw, XML-escaped text**: a label with `&` needs `tap "Backup &amp; Export"`,
 and `tap "Backup & Export"` reports 0 found.
 **Its `[n]` index counts a filled Compose `OutlinedTextField`'s label node too**: the label
