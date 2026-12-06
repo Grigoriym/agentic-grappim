@@ -636,6 +636,9 @@ toggling is the practical option.)
 - **When state is lost on rotation, separate "recreated" from "resized"** with `cmd uimode night
   yes`: it recreates the activity at the same window size. State that survives that but not a
   rotation points at composition that branches on window size, not at saving.
+  Run each state-loss check on the **first** recreation after a fresh launch (`force-stop`, start,
+  then rotate once). A bug that fires once per process (an unsaved counter reset by a recreation)
+  passes every later check and looks screen-specific.
 - **Theme/dark-mode check is a pixel read, not an impression**:
   `python3 -c "from PIL import Image; print(Image.open('shot.png').convert('RGB')
   .getpixel((X, Y)))"` against a known coordinate is the only reliable way to tell two
