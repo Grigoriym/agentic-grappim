@@ -636,6 +636,32 @@ toggling is the practical option.)
 - **Split-screen on a tablet AVD**: Meta+Ctrl+Left (`input keycombination 117 113 21`), then tap
   the partner app. Move the divider with `input draganddrop <divider> <target> 2000`; `input
   swipe` left it where it was.
+- **A 4:3-class foldable**: there's no exact 4:3 profile; the closest is `avdmanager create avd
+  -d "7.6in Foldable"` (7.6" fold-in, 1768×2208). Started with `-no-window`, its `adb emu fold`
+  sets the device state to `CLOSED`, but the display stays full size. Fold it with
+  `wm size 884x2208` (the folded half) and unfold with `wm size reset`, which gives the app the same
+  size-changing recreation. Rotate it with `settings put system user_rotation`; `adb emu rotate` there
+  left the display at an unexpected rotation after four calls.
+- **Desktop windowing (minimize/maximize/restore) on an API 36 tablet AVD**:
+  `adb shell dumpsys activity service SystemUIService WMShell desktopmode moveTaskToDesk <taskId>`
+  (task id from `dumpsys activity activities`) puts the app in a captioned desktop window. The
+  caption is a SystemUI window, so it isn't in `uiautomator dump`: take the minimize, maximize and
+  close positions from a screenshot, and remember they move once the window is maximized. Minimize
+  ends the desktop session, and reopening the app from the launcher brings it back fullscreen.
+  `am task resize` works on the desktop window too.
+- **A real external keyboard** (for "switch physical/virtual keyboard without relaunch"): the
+  device's `uinput` shell command registers a USB keyboard that Android treats as
+  `KEYBOARD_QWERTY`, which hides the soft keyboard and changes the keyboard config, unlike
+  `input keyboard text`. Keep its stdin open through a fifo, or the device goes away:
+  `mkfifo k; (adb shell uinput - < k &); exec 7>k`. Then write
+  `{"id":1,"command":"register","name":"Ext Keyboard","vid":6353,"pid":20035,"bus":"usb","configuration":[{"type":"UI_SET_EVBIT","data":["EV_KEY","EV_SYN"]},{"type":"UI_SET_KEYBIT","data":[1,2,…,119]}]}`
+  to fd 7. Type with `{"id":1,"command":"inject","events":[1,18,1,0,0,0,1,18,0,0,0,0]}` (EV_KEY
+  KEY_E down, SYN, up, SYN), and detach with `exec 7>&-`.
+- **Mouse and stylus input**: `input mouse tap X Y`, `input mouse scroll X Y --axis VSCROLL,-10`
+  (negative scrolls down), `input stylus tap`/`input stylus swipe`. For stylus handwriting (API 34+),
+  run `settings put secure stylus_handwriting_enabled 1`, then a short `input stylus swipe` inside a
+  text field. Gboard switches to its handwriting toolbar instead of the keyboard and enters the
+  stroke as text. `dumpsys input_method` shows `mSupportsStylusHandwriting=true` for Gboard.
 - **When state is lost on rotation, separate "recreated" from "resized"** with `cmd uimode night
   yes`: it recreates the activity at the same window size. State that survives that but not a
   rotation points at composition that branches on window size, not at saving.
