@@ -642,6 +642,15 @@ toggling is the practical option.)
   `wm size 884x2208` (the folded half) and unfold with `wm size reset`, which gives the app the same
   size-changing recreation. Rotate it with `settings put system user_rotation`; `adb emu rotate` there
   left the display at an unexpected rotation after four calls.
+- **Play listing screenshots at an exact aspect ratio** (Play's foldable set needs 1:1 unfolded,
+  4:3 landscape unfolded and 10:16 portrait folded, each side 960–3840 px): no AVD display is
+  exact, so set the size with `wm size WxH` (e.g. `2208x2208`, `2360x1770`, `1105x1768`) on the
+  foldable AVD and screenshot; the app relayouts as on a resize. Keep the real device's height for
+  4:3: a shorter crop can push the last rail item off screen. Clean the status bar with SystemUI
+  demo mode (`settings put global sysui_demo_allowed 1`, then `am broadcast -a
+  com.android.systemui.demo -e command enter`, `clock -e hhmm 1200`, `network -e wifi show -e
+  level 4 -e fully true`, `notifications -e visible false`; `-e command exit` after). `screencap`
+  writes RGBA; Play asks for 24-bit PNG, so `ffmpeg -i in.png -pix_fmt rgb24 out.png`.
 - **Desktop windowing (minimize/maximize/restore) on an API 36 tablet AVD**:
   `adb shell dumpsys activity service SystemUIService WMShell desktopmode moveTaskToDesk <taskId>`
   (task id from `dumpsys activity activities`) puts the app in a captioned desktop window. The
