@@ -64,6 +64,8 @@ ls /dev/tty{USB,ACM}* 2>/dev/null
 . ~/esp/esp-idf/export.sh >/dev/null && idf.py -p <port> build flash 2>&1 | tail -40
 ```
 
+- Cut the output with `tail`, never `head`: after a new commit CMake reconfigures and
+  its lines fill a `head` before esptool's `Done` arrives.
 - If you filter the output, filter **case-insensitively**:
   `grep -iE "error|failed|warning|Done|too small"`. A case-sensitive `error` misses
   `Error:`.
@@ -177,6 +179,12 @@ flash (a new field or measurement) is the same proof, with no extra reset.
   for TLS + cJSON.
 - `last reset was a BROWNOUT` / repeated resets under load: the supply sagged
   (overload, weak USB port or cable), not a firmware bug.
+- SPI screen dark after rewiring while the log runs clean (`esp_lcd` init "succeeds" with no
+  panel: the bus is write-only): backlight glowing = a data line (SCL, SDA, DC, RES, CS);
+  fully dark = power, GND or BLK. Ask which before touching firmware; reflashing won't help.
+  First ask when it last worked and what was done to it since (soldering, mounting), and
+  run the last known-good app on a second board: five firmware experiments (speed, pin
+  swap, short check, re-init loop) once came before that, and all were wasted.
 - New HTTPS host failing with `No matching trusted root certificate found`: check its
   chain with `openssl s_client -showcerts` before touching the code.
 
