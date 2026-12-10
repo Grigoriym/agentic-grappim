@@ -658,6 +658,8 @@ toggling is the practical option.)
   com.android.systemui.demo -e command enter`, `clock -e hhmm 1200`, `network -e wifi show -e
   level 4 -e fully true`, `notifications -e visible false`; `-e command exit` after). `screencap`
   writes RGBA; Play asks for 24-bit PNG, so `ffmpeg -i in.png -pix_fmt rgb24 out.png`.
+  Phone screenshots hit the same limit: Play allows at most 2:1, and a 1080x2400 AVD gives 2.22:1.
+  Crop off the status and gesture bars (`y 128..2288` → 1080x2160).
 - **Desktop windowing (minimize/maximize/restore) on an API 36 tablet AVD**:
   `adb shell dumpsys activity service SystemUIService WMShell desktopmode moveTaskToDesk <taskId>`
   (task id from `dumpsys activity activities`) puts the app in a captioned desktop window. The
