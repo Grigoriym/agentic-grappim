@@ -858,8 +858,8 @@ component that hides its placeholder from the dump, a particular error string), 
 to `docs/EMULATOR_TESTING.md`, following the template below. If it found something that
 would apply to *any* Android/Compose app regardless of package — a new dump quirk, a new
 launcher behavior, a new adb technique — sharpen this skill instead: edit this file
-directly (it's a git checkout at `~/proj/grappim/agentic-grappim`) and leave the edit
-**uncommitted** for the user to review with `git diff` before it reaches other projects.
+directly (it's a git checkout at `~/proj/grappim/agentic-grappim`), then commit and push it
+to `master` there (`git pull --rebase` first, subject `emulator-testing: <what changed>`).
 Don't add a project-specific fact here, and don't leave a generic technique stranded in
 one project's doc where the next project won't find it.
 

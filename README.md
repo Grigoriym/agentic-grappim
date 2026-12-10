@@ -71,7 +71,7 @@ to the committed contract, then write the file.
 | Skill | Description |
 |-------|-------------|
 | `bro` | Restates the previous message in plain language — no jargon, no preamble, shorter |
-| `finalize` | End-of-session wrap-up — captures what was learned into the project's `CLAUDE.md`, its docs and memory; a lesson that isn't project-specific is edited straight into the skill here, uncommitted for review |
+| `finalize` | End-of-session wrap-up — captures what was learned into the project's `CLAUDE.md`, its docs and memory; a lesson that isn't project-specific is edited straight into the skill here, then committed and pushed |
 | `masvs-review` | Reviews a mobile app against OWASP MASVS v2 from source and maintains the project's security register in `docs/security/masvs.md` — deliberate deviations get recorded once, with their bounds, instead of being re-flagged every run |
 | `investigate-issue` | Investigation-first process for bug reports — evidence-based root cause, an investigation doc in `docs/issues/`, options with tradeoffs, then a stop for the user's decision before any code |
 | `update-gradle-wrapper` | Updates the Gradle wrapper to a given version, fetching the SHA-256 checksum from Gradle's distribution server |
@@ -128,14 +128,17 @@ The `finalize` skill edits this repo **directly**, from whichever project it run
 that is the point of it. A lesson that isn't specific to one project belongs in the
 skill, not in a queue of documents waiting to be applied.
 
-What keeps that safe is git, not a gate: the edit is left **uncommitted**, and the
-report names the file it touched. Review before it reaches other projects:
+What keeps that safe is git, not a gate: the session that makes an edit **commits and
+pushes it straight to `master`** (`git pull --rebase` first, one commit per skill, subject
+`<skill>: <what changed>`), and its report names the file and commit. Nothing is left
+uncommitted for later; a working-tree edit goes unreviewed and collects other sessions'
+changes. Review after the fact:
 
 ```bash
-cd ~/proj/grappim/agentic-grappim && git diff
+cd ~/proj/grappim/agentic-grappim && git log -p
 ```
 
-Keep or drop it with `git commit` or `git checkout -- .`. A shared edit is supposed to
+Drop what you disagree with using `git revert <sha>`. A shared edit is supposed to
 be rare — one occurrence in one project is that project's knowledge and belongs in its
 `CLAUDE.md`.
 

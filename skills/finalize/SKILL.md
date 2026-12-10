@@ -34,9 +34,11 @@ time.
 
 What keeps it safe is the repo, not a queue:
 
-- `agentic-grappim` is a git checkout. **Leave the edit uncommitted.** The user
-  reviews it with `git diff` and drops it with `git checkout --`. The diff is the
-  proposal; there is no separate proposal document.
+- `agentic-grappim` is a git checkout. **Commit and push the edit yourself, directly to
+  `master`**, in the same session that made it: `git pull --rebase` first, then one commit per
+  skill (subject `<skill>: <what changed>`), then `git push`. Don't leave it uncommitted: an
+  edit left in the working tree sits there unreviewed, and another session's change gets
+  mixed into it. The user reviews with `git log -p` and reverts with `git revert`.
 - **Never edit a shared skill for a single-project fact.** One occurrence in one
   project is project knowledge — it goes in that project's `CLAUDE.md` or docs. A
   shared edit needs a reason that would still hold in a project you haven't seen.
@@ -183,7 +185,7 @@ home for cross-project knowledge — that's what the shared skills are for.
   session stops being read. Prefer sharpening an existing rule over adding a new one,
   and delete a rule that this session proved wrong. If it affects what the skill is
   *for*, update its `description` frontmatter and the table in the repo's `README.md`
-  too. Leave it uncommitted.
+  too. Commit and push it (Step 0).
 
 ## Step 5. Report
 
@@ -191,12 +193,12 @@ Short summary:
 
 - what changed in the project,
 - what went to memory,
-- **what changed in the shared skills** — file plus one line on the behaviour change,
-  so the user can `git diff` it in `agentic-grappim` before it reaches other projects,
+- **what changed in the shared skills** — file, commit sha and one line on the behaviour
+  change, so the user can `git show` it in `agentic-grappim` and revert what they disagree with,
 - what was harvested but deliberately dropped, one line each.
 
 The user needs to be able to disagree with your filtering.
 
 Do not commit or push unless the user asks — **unless the project's own close-out
 procedure (Step 0.5) says to, which is a standing instruction and counts as asking.**
-That applies to the project. Shared-skill edits stay uncommitted regardless.
+That applies to the project. Shared-skill edits are always committed and pushed (Step 0).

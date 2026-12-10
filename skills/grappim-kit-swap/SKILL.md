@@ -192,7 +192,7 @@ one-off. Update:
 
 If this swap found a gotcha that would apply to *any* app doing *any* future `grappim-kit`
 swap (a new sources-jar surprise, a new gate-suite trap, a new coordination miss) —
-sharpen this file directly; it's a git checkout at `~/proj/grappim/agentic-grappim`, leave
-the edit **uncommitted** for review. A gotcha specific to one module's actual content
+sharpen this file directly; it's a git checkout at `~/proj/grappim/agentic-grappim`. Commit
+and push it to `master` there (`git pull --rebase` first, subject `grappim-kit-swap: <what changed>`). A gotcha specific to one module's actual content
 (what changed in `navigation`, what `storage`'s cipher prefix does) belongs in
 `grappim-kit/CONSUMING.md` instead, per its own convention — not here.
