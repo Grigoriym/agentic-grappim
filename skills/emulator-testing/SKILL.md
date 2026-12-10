@@ -146,6 +146,10 @@ before reporting a pass. Seen: started about 40 s after a cold boot, the run sto
 The XML held a `testRunFailed` "Process crashed" entry, and logcat showed the orchestrator's
 `ClientNotConnected: Couldn't find a binder published by androidx.test.services`. A rerun on the
 settled device passed every test. Wait a minute after `sys.boot_completed` before starting a suite.
+The same applies to a manual check: on a cold-booted API 37 16k-page AVD, the low-memory killer
+took the app seconds after launch (`lowmemorykiller: Kill '<pkg>' … min watermark`, no
+`AndroidRuntime` FATAL), which looks like a crash. Grep logcat for `lowmemorykiller` before
+blaming the build.
 
 **A Compose e2e test that sets text through semantics (`performTextReplacement`) while a real
 keyboard is attached can lose the edit.** Gboard holds its own copy of the field and sends it back
