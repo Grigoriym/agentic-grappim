@@ -203,6 +203,8 @@ the cost of a mis-tap that fails silently.
 node and taps its centre; `ui.py list` prints every labelled node with its bounds. It dumps
 fresh on each call, so a layout that moved (an inline error, an open keyboard) can't leave it
 with a stale coordinate.
+**`ui.py` ignores your `adb -s`**: with two devices attached it fails "more than one device".
+`export ANDROID_SERIAL=<serial>` in the same call.
 **Chain `ui.py` calls with `&&`, never `;`**: a missed label exits non-zero, and with `;` the
 raw `input tap`/`input text` calls after it still run on whatever screen is actually showing
 (an app that reopened a section's sub-stack typed into the wrong dialog this way).
@@ -787,6 +789,11 @@ toggling is the practical option.)
   close the drawer; it's independent launcher state. If it keeps failing (four in a row on an
   API 37 Pixel launcher), check the icon's foreground on the splash screen instead when the
   splash uses the same `@mipmap` resource.
+- **Themed (monochrome) icons on an API 36 Pixel launcher**: shell can't toggle them (the
+  launcher's `grid_control` provider needs `BIND_WALLPAPER`). Open `am start -n
+  com.google.android.apps.wallpaper/com.android.customization.picker.CustomizationPickerActivity`,
+  tap "Home screen", scroll, tap "Themed icons". Only home-screen icons get tinted, not the app
+  drawer: drag the icon to home (`input draganddrop <drawer icon> <empty cell> 2500`) to check it.
 
 ## Step 5b. TalkBack — driving and verifying without audio
 
