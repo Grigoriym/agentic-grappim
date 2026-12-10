@@ -60,6 +60,13 @@ ls /dev/tty{USB,ACM}* 2>/dev/null
 
 ## Step 2. Build and flash, and read the result properly
 
+A project with an over-the-air endpoint (its `CLAUDE.md` says; e.g. a `tools/ota.sh`):
+flash over WiFi, no port open, no reset of a running device, and prove the build from
+the version its status page reports (Step 4). The cable is for the serial console and
+for a new partition table. A cable flash that moves a data partition (adding OTA slots)
+must also `esptool erase-region` the data partition's new range: old bytes from another
+partition sit there and read back as records.
+
 ```bash
 . ~/esp/esp-idf/export.sh >/dev/null && idf.py -p <port> build flash 2>&1 | tail -40
 ```
