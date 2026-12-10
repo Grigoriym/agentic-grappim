@@ -80,8 +80,9 @@ of the emulator — with no error to flag the mix-up. Worse, it may be screen-lo
 PIN nobody here has: a screenshot of a PIN pad is not the AVD failing to boot, it's the
 wrong device answering. Don't try to unlock or guess a PIN on hardware that isn't this
 setup's own test device. Boot the AVD explicitly and pass every subsequent command
-`-s <avd-serial>` (`emulator-5554` by default) once more than one device might be present,
-rather than relying on adb's single-device default.
+`-s <avd-serial>` (`emulator-5554` by default), or `export ANDROID_SERIAL`, from the first
+command, rather than relying on adb's single-device default: another session can boot its own
+emulator halfway through your check.
 
 **An emulator can be shared with another agent session.** One already running that you
 didn't start this session may be in use. Ask before you install to it, clear data on it,
