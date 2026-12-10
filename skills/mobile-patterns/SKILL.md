@@ -301,6 +301,29 @@ lower-than-default CI worker count, if it has one) resolved it every time this w
 Check for an OOM/`GC overhead limit exceeded` line in the daemon's own output before
 spending time on the module change that happened to be running when it died.
 
+### R8 can emit different dex from identical inputs, which breaks F-Droid's reproducible build
+
+Confirmed WallosMobile, 2026-12-09 (#177). R8 9.5.29 (bundled with AGP 9.5.3) flipped one
+optimized method's parameter type (`Continuation` vs `ContinuationImpl`) between runs on the same
+tree, machine and JDK. Rerunning `minify<Variant>WithR8 --rerun` alone did it 1 time in 8.
+F-Droid's rebuild and the GitHub release landed on different outcomes, and F-Droid reported
+`classes*.dex` and `baseline.prof` as differing (the profile follows the dex). Pinning
+`com.android.tools:r8:<newer>` on the root `buildscript` classpath, ahead of AGP's bundled copy,
+gave 30 of 30 identical runs.
+
+**Diagnosis that settles it in minutes:**
+- The failed APK is in the job's artifacts:
+  `https://gitlab.com/api/v4/projects/fdroid%2Fcheckupdates-bot-fdroiddata/jobs/<id>/artifacts`
+  (`tmp/<appid>_<code>.apk`).
+- `dexdump -d` both APKs and diff them, ignoring the `r8-map-id-…` source-file lines. What's left
+  is the real difference.
+- The `~~R8{…}` marker string in `classes.dex` names the R8 version, and its `pg-map-id` fingerprints
+  the output. Comparing `pg-map-id` across N `--rerun`s tests determinism without unpacking an APK.
+- "Clean caches and rebuild", F-Droid's usual advice, is the hypothesis to test, not the fix. Here
+  the build cache and JDK were irrelevant.
+- Because the flip is random, catching it needs repeated runs, not one comparison. Ten runs catch
+  a 1-in-8 flip about three times in four.
+
 ## Testing
 
 ### A real self-signed HTTPS server (no Docker) proves a custom `X509TrustManager` survives an actual JSSE handshake
