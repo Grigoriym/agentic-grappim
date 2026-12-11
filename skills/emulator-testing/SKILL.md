@@ -713,7 +713,12 @@ toggling is the practical option.)
   stroke as text. `dumpsys input_method` shows `mSupportsStylusHandwriting=true` for Gboard.
 - **When state is lost on rotation, separate "recreated" from "resized"** with `cmd uimode night
   yes`: it recreates the activity at the same window size. State that survives that but not a
-  rotation points at composition that branches on window size, not at saving.
+  rotation points at composition that branches on window size, not at saving. Read `cmd uimode
+  night` first: flipping to the mode already set recreates nothing. `settings put system
+  font_scale 1.1` is the other same-size recreation. A 180° flip (`user_rotation` 1→3) recreates
+  nothing either. Count `wm_relaunch_resume_activity` lines (`logcat -b events`) to know one ran.
+  A 90° rotation is no scroll-keeping test when the content fits the new shape, or the keyboard
+  closes on the way: the restored offset clamps to the new maximum. Use a same-size one.
   Run each state-loss check on the **first** recreation after a fresh launch (`force-stop`, start,
   then rotate once). A bug that fires once per process (an unsaved counter reset by a recreation)
   passes every later check and looks screen-specific.
@@ -729,6 +734,9 @@ toggling is the practical option.)
   the field into view and undoes the saved scroll offset. To find out what a Compose
   `rememberSaveable` actually saved, give it a temporary `Saver` that logs in `save`: a value can
   be saved twice in one recreation, and the later save wins.
+- **A Compose device test that shrinks the content with `Modifier.height` inside a theme's
+  `Surface` gets the full screen**: `Surface` propagates min constraints and `height` obeys them.
+  Use `requiredHeight`. `onRoot(useUnmergedTree = true).printToLog(tag)` shows the real bounds.
 - **Theme/dark-mode check is a pixel read, not an impression**:
   `python3 -c "from PIL import Image; print(Image.open('shot.png').convert('RGB')
   .getpixel((X, Y)))"` against a known coordinate is the only reliable way to tell two
