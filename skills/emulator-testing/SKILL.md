@@ -346,6 +346,12 @@ inserted after the cursor (e.g. a closing `**` from a formatting button) silentl
 and the next keystroke lands inside it. Order the input so nothing has to be stepped
 over, or verify the field's text in a dump before typing on.
 
+**`input text`/`input keyevent` with no field focused takes the window out of touch
+mode**, and after a rotation Compose then focuses the first focusable field by itself
+(keyboard up, `mInputShown=true`). It looks exactly like a focus-restore bug. Tap the
+field before typing; to read the keyboard's state, `dumpsys input_method | grep -o
+'mInputShown=[a-z]*'`.
+
 **A fresh emulator boot can pop a first-run tutorial** (a stylus tutorial on some Pixel
 AVDs, a setup wizard screen) **over the first field tapped**, and it eats every tap
 after with no error — it has its own dismiss control, not a system back gesture.
