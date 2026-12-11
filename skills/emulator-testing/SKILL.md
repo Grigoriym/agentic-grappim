@@ -650,7 +650,8 @@ toggling is the practical option.)
   `am start --windowingMode 5 -n <activity>`, then `am task resize <taskId> l t r b`.
 - **Split-screen on a tablet AVD**: Meta+Ctrl+Left (`input keycombination 117 113 21`), then tap
   the partner app. Move the divider with `input draganddrop <divider> <target> 2000`; `input
-  swipe` left it where it was.
+  swipe` left it where it was. While split, `uiautomator dump` holds only the focused window
+  (often the partner app): judge the app's side from a screenshot.
 - **A 4:3-class foldable**: there's no exact 4:3 profile; the closest is `avdmanager create avd
   -d "7.6in Foldable"` (7.6" fold-in, 1768×2208). Started with `-no-window`, its `adb emu fold`
   sets the device state to `CLOSED`, but the display stays full size. Fold it with
@@ -678,13 +679,24 @@ toggling is the practical option.)
 - **A real external keyboard** (for "switch physical/virtual keyboard without relaunch"): the
   device's `uinput` shell command registers a USB keyboard that Android treats as
   `KEYBOARD_QWERTY`, which hides the soft keyboard and changes the keyboard config, unlike
-  `input keyboard text`. Keep its stdin open through a fifo, or the device goes away:
+  `input keyboard text`. **But an AVD already reports `keyboard=qwerty`** (even with
+  `hw.keyboard=no`), so attaching changes no configuration and recreates nothing; a real phone
+  goes `nokeys` → `qwerty` and does recreate. Test the recreation through a rotation instead.
+  Keep its stdin open through a fifo, or the device goes away:
   `mkfifo k; (adb shell uinput - < k &); exec 7>k`. Then write
   `{"id":1,"command":"register","name":"Ext Keyboard","vid":6353,"pid":20035,"bus":"usb","configuration":[{"type":"UI_SET_EVBIT","data":["EV_KEY","EV_SYN"]},{"type":"UI_SET_KEYBIT","data":[1,2,…,119]}]}`
   to fd 7. Type with `{"id":1,"command":"inject","events":[1,18,1,0,0,0,1,18,0,0,0,0]}` (EV_KEY
   KEY_E down, SYN, up, SYN), and detach with `exec 7>&-`.
 - **Mouse and stylus input**: `input mouse tap X Y`, `input mouse scroll X Y --axis VSCROLL,-10`
-  (negative scrolls down), `input stylus tap`/`input stylus swipe`. For stylus handwriting (API 34+),
+  (negative scrolls down), `input stylus tap`/`input stylus swipe`. `input mouse` sends no button
+  state, so a mouse drag never selects text. For that, register a `uinput` mouse the same fifo
+  way: `"configuration":[{"type":"UI_SET_EVBIT","data":["EV_KEY","EV_REL","EV_SYN"]},
+  {"type":"UI_SET_KEYBIT","data":[272,273,274]},{"type":"UI_SET_RELBIT","data":[0,1,8]}]`, move
+  with `[2,0,dx,2,1,dy,0,0,0]`, press/release `[1,272,1,0,0,0]`/`[1,272,0,0,0,0]`, wheel
+  `[2,8,-1,0,0,0]`. Its position isn't readable from `dumpsys input`: run
+  `settings put system mouse_pointer_acceleration_enabled 0`, push it into the top-left corner
+  with large negative moves, step out, and read the cursor off a `screencap` (it's drawn there) to
+  get the px-per-unit factor (2.28 on a 320 dpi tablet). For stylus handwriting (API 34+),
   run `settings put secure stylus_handwriting_enabled 1`, then a short `input stylus swipe` inside a
   text field. Gboard switches to its handwriting toolbar instead of the keyboard and enters the
   stroke as text. `dumpsys input_method` shows `mSupportsStylusHandwriting=true` for Gboard.
@@ -701,7 +713,9 @@ toggling is the practical option.)
   find the dip, then test inside it.
 - **Keyboard and focus after a recreation are a dumpsys read, not a screenshot**:
   `dumpsys input_method | grep -E "^\s*mInputShown"` says whether the soft keyboard is up, and a
-  dump's `focused="true"` node says which field has focus. To find out what a Compose
+  dump's `focused="true"` node says which field has focus. If the app restores focus after a
+  recreation, also test a focused field the user scrolled off screen: the restored focus brings
+  the field into view and undoes the saved scroll offset. To find out what a Compose
   `rememberSaveable` actually saved, give it a temporary `Saver` that logs in `save`: a value can
   be saved twice in one recreation, and the later save wins.
 - **Theme/dark-mode check is a pixel read, not an impression**:
