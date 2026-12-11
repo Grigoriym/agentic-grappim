@@ -143,7 +143,8 @@ dependency of the test source set rather than debugging the test itself.
 
 **Under AndroidX Test Orchestrator, a `connected*AndroidTest` run that dies part-way can still
 end `BUILD SUCCESSFUL`.** Read the counts in `build/outputs/androidTest-results/connected/.../*.xml`
-before reporting a pass. Seen: started about 40 s after a cold boot, the run stopped after 1 test.
+before reporting a pass (the file name holds spaces and parens, `TEST-<AVD>(AVD) - <api>.xml`, so
+iterate with `find -print0`, not `$(find …)`). Seen: started about 40 s after a cold boot, the run stopped after 1 test.
 The XML held a `testRunFailed` "Process crashed" entry, and logcat showed the orchestrator's
 `ClientNotConnected: Couldn't find a binder published by androidx.test.services`. A rerun on the
 settled device passed every test. Wait a minute after `sys.boot_completed` before starting a suite.
