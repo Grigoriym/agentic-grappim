@@ -389,7 +389,8 @@ doesn't:
 - **Grep the request/response log *lines*, never the whole log tag.** A verbose HTTP
   logger interleaves full response bodies with everything else, burying the one line
   that matters. Narrow the grep to the literal markers the logger uses (e.g.
-  `REQUEST:|RESPONSE: |failed with exception`), and `adb logcat -c` immediately before
+  `REQUEST:|RESPONSE: |failed with exception`), and `adb logcat -c` (`-b events -c` for the
+  `wm_relaunch`/`wm_on_create_called` lines, which plain `-c` keeps) immediately before
   the action under test so old lines don't get credited to it.
 - **"Don't keep activities" is not a process-death test.** It recreates the activity
   inside the same still-running process, so anything that only breaks when the process
@@ -425,6 +426,10 @@ doesn't:
   the app's start destination after this looks exactly like a back-stack-restore bug but
   is actually the relaunch technique creating a fresh activity instead of restoring the
   killed one — re-run with `am start -n` before concluding restore is broken.
+  The reverse holds too: a task first started with a bare `am start -n` gets a second instance
+  stacked on it when the launcher or taskbar reopens the app (a desktop-window minimize test).
+  When a test reopens from the launcher, start the task with `am start -a
+  android.intent.action.MAIN -c android.intent.category.LAUNCHER -n <activity>`.
 
   **Run the kill cycle once, from a clean task**, regardless of which relaunch command is
   used: repeatedly killing and relaunching without resetting first can still leave stale
@@ -675,7 +680,13 @@ toggling is the practical option.)
   caption is a SystemUI window, so it isn't in `uiautomator dump`: take the minimize, maximize and
   close positions from a screenshot, and remember they move once the window is maximized. Minimize
   ends the desktop session, and reopening the app from the launcher brings it back fullscreen.
-  `am task resize` works on the desktop window too.
+  `am task resize` works on the desktop window too. Maximizing a window tall enough to fit a
+  whole `verticalScroll` screen clamps its offset to 0, and restore doesn't bring it back: that's
+  not drift.
+- **Check every screen in a short window, not only its state**: folded landscape on a foldable
+  (884 px tall on a "7.6in Foldable" via `wm size 884x2208`) or a phone in landscape. A plain
+  `Column` with no `verticalScroll` passes every scroll and text check and still cuts its last
+  items off, unreachable.
 - **A real external keyboard** (for "switch physical/virtual keyboard without relaunch"): the
   device's `uinput` shell command registers a USB keyboard that Android treats as
   `KEYBOARD_QWERTY`, which hides the soft keyboard and changes the keyboard config, unlike
