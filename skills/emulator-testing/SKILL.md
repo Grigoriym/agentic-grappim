@@ -634,8 +634,9 @@ toggling is the practical option.)
   adb shell settings put system user_rotation 1            # 1 = landscape, 0 = portrait
   adb shell settings put system accelerometer_rotation 1   # put it back when done
   ```
-  On an API 36 foldable AVD (Pixel 9 Pro Fold profile) neither that nor `wm user-rotation lock 1`
-  rotated the display; `adb emu rotate` did (check `dumpsys window displays | grep mCurrentRotation`).
+  On an API 36 foldable AVD (Pixel 9 Pro Fold profile) which one works varies: once only
+  `adb emu rotate` rotated it, another time (folded) only the settings above did. Try both and check
+  `dumpsys window displays | grep mCurrentRotation`.
 - **Foldable AVD**: `adb emu fold` / `adb emu unfold`. A fold locks the screen: send
   `KEYCODE_WAKEUP`, then key `82`. It has two displays, so `screencap` needs
   `-d <id from dumpsys SurfaceFlinger --display-id>`; without it the `.png` holds a warning text.
@@ -687,6 +688,11 @@ toggling is the practical option.)
   Run each state-loss check on the **first** recreation after a fresh launch (`force-stop`, start,
   then rotate once). A bug that fires once per process (an unsaved counter reset by a recreation)
   passes every later check and looks screen-specific.
+  **A `verticalScroll` offset is lost only near the bottom.** `ScrollState` clamps the restored
+  value to the first frame's `maxValue`, so something above the content that appears a frame late
+  (a top bar set from a `LaunchedEffect`) moves only a value within its height of the end. A
+  mid-page check passes with the bug in place. Log `snapshotFlow { value to maxValue }` once to
+  find the dip, then test inside it.
 - **Keyboard and focus after a recreation are a dumpsys read, not a screenshot**:
   `dumpsys input_method | grep -E "^\s*mInputShown"` says whether the soft keyboard is up, and a
   dump's `focused="true"` node says which field has focus. To find out what a Compose
