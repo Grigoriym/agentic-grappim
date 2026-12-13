@@ -66,6 +66,11 @@ it should). For each, either:
 - show the design tolerates it being off by the likely error (say ±1 mm), or
 - name it as a risk the print will check, with the fallback.
 
+A "same as the one we measured" about another part is a guess too, even from the user:
+compare it with that part's own measured entry before the model relies on it (2026-12-13,
+usage meter: "the screens are the same" had the same outline, but glass, holes and header
+differed, so the frame no longer fit).
+
 A guess that **positions** something (where a board sits, its thickness under a hook)
 is the dangerous kind. A guess that only needs clearance is usually fine.
 
@@ -125,6 +130,8 @@ Walk the assembly order step by step against the model:
   lips), and whether it can be cut out. Tell the user beforehand.
 - No knife edges (a chamfer needs ~1.2 mm straight edge before it), no posts thinner
   than ~5 mm, no eps-thin slabs in cuts.
+- No skin under ~0.8 mm (4 layers) where a pocket or relief comes near a face. Cut a
+  section there and look (a relief 1.8 deep in a 2.0 flange left 0.2 mm).
 
 ## Step 8. Make what you can automatic
 
