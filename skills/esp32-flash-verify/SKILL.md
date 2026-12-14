@@ -44,6 +44,10 @@ ls /dev/tty{USB,ACM}* 2>/dev/null
   be plugged in; don't build-and-flash into "port is busy or doesn't exist".
 - Boards with different USB chips swapped on one port: `udevadm info -q property -n
   <port> | grep ID_MODEL` tells them apart in a second (CP2102 vs CH340's `USB_Serial`).
+- ESP32-S3 DevKits have two USB ports, both `ttyACM*`. With the console on UART0, the
+  cable must be in the `UART` port (CH343, `ID_MODEL=USB_Single_Serial`). In the native
+  `USB` port (`USB_JTAG_serial_debug_unit`) the ROM and bootloader still print, then the
+  log stops after `sleep_gpio`: it looks like a hang before `app_main` while the app runs.
 - More than one board, or any doubt which one this is: read its identity without
   writing anything, and compare the MAC with the board's part sheet. Do it after
   **every** replug, not once per session: a user rewiring between checks can pick up
