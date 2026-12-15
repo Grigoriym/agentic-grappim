@@ -201,7 +201,8 @@ with a stale coordinate.
 raw `input tap`/`input text` calls after it still run on whatever screen is actually showing
 (an app that reopened a section's sub-stack typed into the wrong dialog this way).
 **`ui.py` matches the dump's raw, XML-escaped text**: a label with `&` needs `tap "Backup &amp; Export"`,
-and `tap "Backup & Export"` reports 0 found.
+and `tap "Backup & Export"` reports 0 found. An emoji in a label is stored as a numeric entity
+(`&#128203; MY WORK`): copy the text from `ui.py list`, don't type what the screen shows.
 **Its `[n]` index counts a filled Compose `OutlinedTextField`'s label node too**: the label
 stays in the dump as its own node once the field has text. `tap "Label" 0` then hits the
 filled row, not the next empty one, and the typed text lands in the wrong field. Tap an empty
