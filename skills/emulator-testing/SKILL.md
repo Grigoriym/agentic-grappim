@@ -385,6 +385,12 @@ doesn't:
   trigger latched in state (a `Boolean` set to `true` and never reset) passes the first check and
   silently ignores the second. Single-pane hides it because the screen leaves composition and its
   state starts over; in a two-pane layout the list stays composed and only the second check shows it.
+- **In a two-pane list-detail layout, close the detail with system back too, not only the in-app
+  arrow, and check the detail is gone, not just that the app stayed open.** Material's
+  `ListDetailSceneStrategy` (default `PopUntilScaffoldValueChange`) won't pop `[list, detail]` to
+  `[list]` when a lone list still lays out an empty detail pane, so a screen without its own back
+  handler exits the app on system back while its arrow works. Another screen's handler can also
+  swallow the back without closing anything.
 - **A state that only exists while a network call is in flight** is caught by
   backgrounding the tap that triggers it, not by sleeping first:
   `adb shell input tap X Y &` then immediately `adb exec-out screencap -p > shot.png`.
