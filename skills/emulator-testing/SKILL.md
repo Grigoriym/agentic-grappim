@@ -381,6 +381,10 @@ doesn't:
   request happened; read the network debug log for that (below), or force a state where
   cache and server are known to disagree (clear local storage/log back in against a
   different backend) before trusting what's on screen.
+- **Trigger a repeatable effect (a refresh on return, a reload) twice in a row, not once.** A
+  trigger latched in state (a `Boolean` set to `true` and never reset) passes the first check and
+  silently ignores the second. Single-pane hides it because the screen leaves composition and its
+  state starts over; in a two-pane layout the list stays composed and only the second check shows it.
 - **A state that only exists while a network call is in flight** is caught by
   backgrounding the tap that triggers it, not by sleeping first:
   `adb shell input tap X Y &` then immediately `adb exec-out screencap -p > shot.png`.
