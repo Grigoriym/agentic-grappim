@@ -111,17 +111,7 @@ adb exec-out screencap -p > shot.png   # then read shot.png; tap with `adb shell
 adb emu kill                           # don't leave it running
 ```
 
-**Reading a raw screenshot with the Read tool used to be able to fail with "over the
-N-line ollama-relay threshold"** — a local-plugin `PreToolUse` hook (the `ollama-relay`
-plugin) ran `wc -l` on every file including binaries, and a `screencap` PNG's raw byte
-noise routinely exceeded the text-oriented line threshold by chance. Fixed at the hook
-level 2026-09-11 (`plugins/ollama-relay/bin/_common.sh`'s `_orelay_is_binary`, which now
-short-circuits any binary file past the line-count check before it can misfire) — a raw
-screenshot Read is no longer denied for this reason. If this error reappears, the fix
-didn't reach the environment in play; re-encoding the image at a lower quality/cropping
-it (as before) still works as a last-resort bypass, but shouldn't be needed routinely
-anymore. Downsizing before reading can still be worth doing purely to cut image-token
-cost, independent of the (now-fixed) gate — **if you do resize, any tap coordinate read
+Downsizing before reading can be worth doing to cut image-token cost — **if you do resize, any tap coordinate read
 off the resized image must be scaled back up by that same factor** before `adb shell
 input tap`, easy to forget once a few taps in a row used real, unscaled `uiautomator
 dump` bounds, exactly the mixed-coordinate-space trap Step 2 below already warns about,

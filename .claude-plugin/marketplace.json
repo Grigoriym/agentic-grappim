@@ -7,11 +7,5 @@
   "metadata": {
     "pluginRoot": "./plugins"
   },
-  "plugins": [
-    {
-      "name": "ollama-relay",
-      "source": "ollama-relay",
-      "description": "Delegates bulk multi-file reads and summarization to a local Ollama model, keeping raw file contents out of Claude's own context."
-    }
-  ]
+  "plugins": []
 }

@@ -165,38 +165,15 @@ skill cannot declaratively wire up. This repo doubles as its own local marketpla
 
 ```
 /plugin marketplace add ~/proj/grappim/agentic-grappim
-/plugin install ollama-relay@agentic-grappim
+/plugin install <plugin-name>@agentic-grappim
 ```
 
 A `git pull` here updates the marketplace entry; re-run `/plugin install` to pick up
 changes on a given machine.
 
-### How to test a new plugin safely, before trusting it
-
-`ollama-relay` ships in **shadow mode** — its hook never blocks anything until you
-explicitly set `OLLAMA_RELAY_ENFORCE=1` in your shell before starting `claude`. Before
-flipping that switch:
-
-1. Install it, then use Claude normally for a while with `OLLAMA_RELAY_ENFORCE` unset.
-2. Review the plugin's `hook.log` (under its `CLAUDE_PLUGIN_DATA` directory) to see
-   what it *would* have blocked, and whether the line-count threshold
-   (`OLLAMA_RELAY_MIN_LINES`, default 350) feels right for your files.
-3. Run `plugins/ollama-relay/bin/bench.sh` directly from a terminal against a couple of
-   real files to compare your locally pulled models before picking a default via
-   `OLLAMA_RELAY_MODEL`.
-4. Only then set `OLLAMA_RELAY_ENFORCE=1` and watch a few real denials get redirected
-   to `/ollama-relay:bulk-read` before relying on it unattended.
-
-To enforce per project rather than per shell, put `"env": {"OLLAMA_RELAY_ENFORCE": "1"}` in
-that project's gitignored `.claude/settings.local.json`, not the committed
-`.claude/settings.json`: the flag only means anything on a machine with the plugin
-installed. As of 2026-11-14 that's the four grappim apps and `grappim-watcher`.
-
 ### `plugins/`
 
-| Plugin | Description |
-|--------|-------------|
-| `ollama-relay` | Delegates bulk multi-file reads to a local Ollama model over HTTP — shadow-mode by default, fails open if Ollama is unreachable, and refuses (rather than silently truncating) any request that would exceed its tested-safe `num_ctx` ceiling |
+No plugins at the moment.
 
 ### Adding a plugin
 
