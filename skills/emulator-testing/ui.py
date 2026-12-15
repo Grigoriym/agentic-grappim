@@ -2,7 +2,8 @@
 """Tap by text, from a fresh uiautomator dump. Bounds are device pixels: no scaling.
 
   ui.py list                 every node with text or content-desc, and its bounds
-  ui.py tap "<text>" [n]     tap the n-th (0-based) node whose text or content-desc equals <text>
+  ui.py tap "<text>" [n]     tap the n-th (0-based) node whose text or content-desc equals <text>,
+                             ignoring leading/trailing whitespace
 
 Pick the device with ANDROID_SERIAL (adb reads it) when more than one is attached.
 """
@@ -34,7 +35,7 @@ def main():
                 print(repr(text), repr(desc), bounds)
         return
     want, idx = sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 0
-    hits = [b for t, d, b in nodes(dump()) if want in (t, d)]
+    hits = [b for t, d, b in nodes(dump()) if want.strip() in (t.strip(), d.strip())]
     if len(hits) <= idx:
         sys.exit(f"no node #{idx} with text or content-desc {want!r} ({len(hits)} found)")
     x1, y1, x2, y2 = map(int, re.findall(r"\d+", hits[idx]))
