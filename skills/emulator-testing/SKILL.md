@@ -643,7 +643,7 @@ toggling is the practical option.)
 - **Rotation**:
   ```bash
   adb shell settings put system accelerometer_rotation 0   # or the AVD ignores the next line
-  adb shell settings put system user_rotation 1            # 1 = landscape, 0 = portrait
+  adb shell settings put system user_rotation 1            # phone: 1 = landscape, 0 = portrait; a tablet is the reverse
   adb shell settings put system accelerometer_rotation 1   # put it back when done
   ```
   On an API 36 foldable AVD (Pixel 9 Pro Fold profile) which one works varies: once only
