@@ -115,8 +115,10 @@ area, not the module's outline:
 Walk the assembly order step by step against the model:
 - Each part can reach its place (tilt-in moves, nothing to pass through).
 - **Tool access**: a screwdriver (or wrench) along every screw's axis clears every
-  printed part. The clash check can't see this; draw the tool as a cylinder and
-  intersect it.
+  printed part, **the part the hole is in too**: a boss, knuckle or rib built over a
+  through-hole closes it from the head's side (a frame's M2 holes under its own pivot
+  knuckles, found after printing). The clash check can't see this; draw the tool as a
+  cylinder from the head side and intersect it.
 - Cables: header + plug length behind each module, with room to route.
 - The case can be opened again without breaking anything.
 
