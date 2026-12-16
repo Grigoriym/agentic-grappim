@@ -102,6 +102,10 @@ Rules:
 - **Prefer reproducing.** A test that fails for the reported reason is the strongest
   evidence available, and it becomes the regression test later. If you cannot
   reproduce it, say so explicitly rather than treating the trace as confirmation.
+  Reproduce on the **user's exact artifact through the same consumer path**. A
+  rebuilt fixture, or a tool that reads the data another way, can drop the defect and
+  "pass". Likewise, a fix that makes the symptom go away doesn't prove your theory:
+  check what else that fix changed before you record the cause.
 - **List what you could not resolve.** An open question in the doc is a perfectly good
   outcome. A quietly-papered-over gap is not.
 
