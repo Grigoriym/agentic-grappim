@@ -173,6 +173,10 @@ home for cross-project knowledge — that's what the shared skills are for.
   its own conclusion has to go back and fix what it already published.
 - **`CLAUDE.md` / `GEMINI.md` and project docs**: add to the section that covers the topic; only
   create a new section when none fits. Match the file's existing voice.
+  `CLAUDE.md` / `GEMINI.md` is loaded into every session: keep it to what is in force now. When this
+  session's state supersedes an older dated one ("State 2026-..", a fixed open item, an overturned
+  decision), move the old one to a `docs/HISTORY.md` and leave a pointer, rather than appending beside it
+  (esp32-piano reached 127 KB, ~54k tokens a session, mostly old state logs, before it was split).
 - **Tooling fixes**: a working command beats a documented workaround for a broken one.
   Fix a small, well-understood tool gap in this pass rather than only noting it exists.
   For something too large to fix now, the investigation itself is the deliverable —
