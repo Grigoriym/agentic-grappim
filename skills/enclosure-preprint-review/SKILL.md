@@ -97,6 +97,8 @@ encoder's threaded collar and nut, a module's mounting holes). If a hook stays:
 - the thickness it catches is **measured**, and the barb reaches ≥ 1–1.5 mm under it;
 - it can't let the part sit off-centre (the shaft through a hole, a connector to a cutout);
 - it survives being opened again.
+- it isn't a thin part standing on its own: printed upright, it snaps at the first
+  handling. Join it to a neighbouring wall (usage meter: a 1.1 x 4.3 x 11.5 tab, 2026-12-18).
 
 ## Step 5. Openings against the real functional area
 
@@ -150,6 +152,10 @@ model before ordering; risks go into the project's printed-part checklist.
 
 A feature that came out off on the print (a pocket the tab sits at the edge of): **move it**
 by the offset seen, don't only enlarge it.
+
+When the user reports a broken or wrong part, say back which part (or ask for a photo)
+before touching the model: "the leg on which we insert the esp32" was read as a frame post,
+and the wrong part was redesigned and declared to reprint.
 
 After the print comes back, add what it taught to `ENCLOSURE_PLAYBOOK.md`, and to this
 skill when it's a check every case needs.
