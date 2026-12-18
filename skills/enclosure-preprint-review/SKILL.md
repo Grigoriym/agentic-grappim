@@ -132,6 +132,10 @@ Walk the assembly order step by step against the model:
 
 - Print orientation of each part; where the slicer **will add support** (overhangs,
   lips), and whether it can be cut out. Tell the user beforehand.
+- Run `check_print.py` (next to this file) on the exact files going to the printer.
+  It fails a part with little of its outline on the bed (a cap exported in its
+  assembly position, face up, printed as spaghetti) and warns about floating parts
+  and large overhangs. A part meant to stand on feet: `--ok NAME`.
 - No knife edges (a chamfer needs ~1.2 mm straight edge before it), no posts thinner
   than ~5 mm, no eps-thin slabs in cuts.
 - No skin under ~0.8 mm (4 layers) where a pocket or relief comes near a face. Cut a
@@ -142,7 +146,9 @@ Walk the assembly order step by step against the model:
 What can be computed shouldn't depend on a reviewer remembering it. In the model:
 - `assert`s for edge distance, pilot depth against reach, minimum gaps, thread above
   the nut, window outside the lit area;
-- the export step prints every `ASSUMED` value, so guesses are visible on every run.
+- the export step prints every `ASSUMED` value, so guesses are visible on every run;
+- the export step ends with `check_print.py` on the print folder, so an upside-down
+  or floating part fails the export instead of the print.
 
 ## Step 9. Report
 
