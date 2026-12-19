@@ -56,7 +56,11 @@ Check each row:
 - **Plastic from the hole to the part's outline ≥ max(2 mm, 0.6 × the hole's
   diameter)**, measured from the hole as it will be drilled if it may be; **≥ 1.2 mm
   round a counterbore**. In **every** part the screw passes: a plate fitted inside walls
-  loses the wall thickness here (v1: a 4 mm hole 0.2 mm from the edge).
+  loses the wall thickness here (v1: a 4 mm hole 0.2 mm from the edge). Where a part is
+  too narrow for that, `assert` the plastic left (≥ 0.8, two lines): 0.3 beside a hole in
+  a narrow arm was dropped by the slicer and the hole printed open (usage meter, 2026-12-19).
+- **What stops the screw?** Follow the clamp from head to thread: every gap on the way
+  needs a collar or post. A 1 mm lid screwed over empty space just bent inwards.
 
 ## Step 2. Every guessed value
 
@@ -89,6 +93,12 @@ above a strip, lid on walls, board on rests). For each:
 **plus** the board and pins sticking out of it; counting the cans alone said 10 fit where 8
 did (boom box knob plate, 2026-12-04). Measure the full footprint, and its depth: what lies
 in front of a floor or wall doesn't need the hole in it.
+
+**What holds each part, in every direction?** For each printed part, name what stops it
+moving along x, y and z, both ways, with the wires pushing. "The wall" and "the lid" only
+count if the lid is itself fixed to the **outer** part: the usage meter's lid was screwed to
+the inside block, nothing to the case, and both slid out together (2026-12-19). Thin lids:
+screws near every side, not one diagonal.
 
 ## Step 4. Anything that flexes, snaps or hooks
 
@@ -140,6 +150,9 @@ Walk the assembly order step by step against the model:
   than ~5 mm, no eps-thin slabs in cuts.
 - No skin under ~0.8 mm (4 layers) where a pocket or relief comes near a face. Cut a
   section there and look (a relief 1.8 deep in a 2.0 flange left 0.2 mm).
+
+- Judge holes and posts from the exported file drawn with `--render`: OpenSCAD's quick
+  preview of cuts in an imported mesh showed holes that weren't there.
 
 ## Step 8. Make what you can automatic
 
