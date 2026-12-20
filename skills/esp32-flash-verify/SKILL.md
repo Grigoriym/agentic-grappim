@@ -162,6 +162,9 @@ the source edit, or a string only the new code has, in `build/<app>.bin`
 (`grep -a -c "<string>"`; a whole literal from the source, not text a `printf` format
 assembles, which isn't in the binary), and `cmp build/<app>.bin build/<app>_flashed.bin`.
 
+A log file that a restart truncates (a daemon's copy of the serial log): wait for the new hash in it, not for any
+familiar line, which can match the old build's log before the restart clears it.
+
 When opening the port would disturb the device (it resets, and the reset costs
 something) and the firmware reports somewhere (a dashboard, an HTTP endpoint), prove
 the build from there instead: something only the new code sends showing up after the
@@ -190,6 +193,10 @@ flash (a new field or measurement) is the same proof, with no extra reset.
   for TLS + cJSON.
 - `last reset was a BROWNOUT` / repeated resets under load: the supply sagged
   (overload, weak USB port or cable), not a firmware bug.
+- A peripheral misbehaves right after a flash or reset and no wire was touched: resetting the ESP32 doesn't reset the
+  other chips. An I2C/SPI chip keeps its registers until its power is cut, so unplug the USB before blaming the wiring
+  (an MCP23017 read every input as pressed; a reset didn't help, a replug did). The fix is an init that writes every
+  register it relies on, not only those that differ from the chip's power-on values.
 - SPI screen dark after rewiring while the log runs clean (`esp_lcd` init "succeeds" with no
   panel: the bus is write-only): backlight glowing = a data line (SCL, SDA, DC, RES, CS);
   fully dark = power, GND or BLK. Ask which before touching firmware; reflashing won't help.
