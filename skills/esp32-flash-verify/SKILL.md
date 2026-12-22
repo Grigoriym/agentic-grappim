@@ -163,7 +163,9 @@ the source edit, or a string only the new code has, in `build/<app>.bin`
 assembles, which isn't in the binary), and `cmp build/<app>.bin build/<app>_flashed.bin`.
 
 A log file that a restart truncates (a daemon's copy of the serial log): wait for the new hash in it, not for any
-familiar line, which can match the old build's log before the restart clears it.
+familiar line, which can match the old build's log before the restart clears it. A daemon started after the flash can miss
+the boot lines altogether: then the proof is `Hash of data verified` + `Done`, the `cmp` above, and the hash in the `.bin`
+(`grep -a -c <hash>`).
 
 When opening the port would disturb the device (it resets, and the reset costs
 something) and the firmware reports somewhere (a dashboard, an HTTP endpoint), prove
