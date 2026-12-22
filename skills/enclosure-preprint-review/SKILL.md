@@ -99,6 +99,9 @@ moving along x, y and z, both ways, with the wires pushing. "The wall" and "the 
 count if the lid is itself fixed to the **outer** part: the usage meter's lid was screwed to
 the inside block, nothing to the case, and both slid out together (2026-12-19). Thin lids:
 screws near every side, not one diagonal.
+A board stopped by slots or rails stops on its **corners**: check its outline there
+(chamfers let it slide on) and every part near its edges along the whole slide (LEDs,
+a reset button). Its Homebox entry may already say (usage meter, 2026-12-22).
 
 ## Step 4. Anything that flexes, snaps or hooks
 
@@ -162,6 +165,8 @@ What can be computed shouldn't depend on a reviewer remembering it. In the model
 - the export step prints every `ASSUMED` value, so guesses are visible on every run;
 - the export step ends with `check_print.py` on the print folder, so an upside-down
   or floating part fails the export instead of the print.
+- a clash check fails on any OpenSCAD `ERROR:` before it reads "empty" as a pass: a
+  failed `assert` also renders empty. Prove it once by forcing a clash.
 
 ## Step 9. Report
 
