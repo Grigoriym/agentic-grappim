@@ -191,7 +191,8 @@ flash (a new field or measurement) is the same proof, with no extra reset.
 - Junk or silence right after a **plug-in** looks like a boot loop but can be the PC's side: the first opening of the port came
   up garbled (CP2102, 2026-12-23), a second opening is fine. Compare the uptime in the log (`I (24521)`) with the kernel's
   `now attached` time: if they match, the board ran all along. A daemon on the port should reopen it when nothing readable comes.
-- Flaky or odd behaviour on a new board: ask the user for 3V3 to GND with a meter before anything else. No self-test sees the supply.
+- Flaky or odd behaviour on a new board: ask the user for 3V3 to GND with a meter before anything else, with everything wired and running: boards that
+  all read 3.3 V bare differed once wired. No self-test sees the supply.
 - Serial output is unreadable at every baud but esptool connects: it's whatever
   firmware is on the board (e.g. a factory image), not the wiring. Flash, then look again.
 - `A stack overflow in task <name> has been detected` right when a feature first runs
